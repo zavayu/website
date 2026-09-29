@@ -16,7 +16,7 @@ export default function Home() {
         <p className="terminal-command" aria-hidden="true">$ whoami</p>
         <h1 className="page-title" id="landing-title">Zavier Vega-Yu</h1>
         <div className="record-copy">
-          <p>Hi! I&apos;m Zavier, a senior computer science student at Texas A&amp;M University with passion for creating cool things.</p>
+          <p>Hi! I&apos;m Zavier, a senior computer science student at Texas A&amp;M University with a passion for creating cool things.</p>
 
           <p>Currently building tools and organizing hackathons at <a href="https://www.tidaltamu.com/" rel="noreferrer" target="_blank">@tidalTAMU</a>. Previously interned at <a href="https://www.oracle.com/" rel="noreferrer" target="_blank">@Oracle</a> and <a href="https://www.hpe.com/" rel="noreferrer" target="_blank">@HPE</a>.</p>
         </div>

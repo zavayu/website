@@ -1,11 +1,120 @@
-export const projects = [
-  { placeholder: 'research pipeline', name: 'MLLM-IPI', href: 'https://github.com/zavayu/mllm-ipi', description: 'A local research pipeline for controlled experiments on image-based prompt injection attacks against multimodal language models.', meta: 'Python · Qwen-VL · SAM · Streamlit' },
-  { placeholder: 'local inference', name: 'snippet', href: 'https://github.com/zavayu/snippet', description: 'A lightweight process that analyzes sections of your screen or selected text and provides local inference with quantized models and OCR capabilities.', meta: 'Rust · Ollama · OCR · Windows APIs' },
-  { placeholder: 'local observability', name: 'Harness Trace', href: 'https://github.com/zavayu/harness-trace', description: 'A local observability tool that reconstructs Codex agent sessions, turns, inference, and tool-call relationships from JSONL traces.', meta: 'AI agents · trace analysis · developer tooling' },
-  { placeholder: 'systems monitor', name: 'wtop', href: 'https://github.com/zavayu/wtop', description: 'An htop-inspired Windows terminal monitor for live CPU, memory, network, GPU, and process information.', meta: 'Rust · Windows system APIs · terminal UI' },
-  { placeholder: 'real-time coordination', name: 'AIsle0', href: 'https://github.com/sarvesh-tech/tamuhack26', description: 'A real-time aircraft turnaround inspection and coordination platform built with agentic AI workflows and event-driven communication.', meta: '1st Place · American Airlines Track · TAMUhack 2026' },
-  { placeholder: 'credit education', name: 'CreditMob', href: 'https://github.com/zavayu/CreditMob', description: 'An AI-powered credit education companion that builds personalized roadmaps and recommends credit cards for users’ financial goals.', meta: 'React · TypeScript · Firebase · Gemini AI' },
-  { placeholder: 'product management', name: 'ProdigyPM', href: 'https://github.com/zavayu/ProdigyPM', description: 'An AI-powered product management workspace for backlog planning, sprints, collaboration, and GitHub-aware team insights.', meta: 'React · TypeScript · Node.js · MongoDB' },
-  { placeholder: 'community website', name: 'tidalTAMU Club Website', href: 'https://github.com/tidal-tamu/club-website', description: 'The public website for tidalTAMU, built to share the club’s community, events, and initiatives.', meta: 'React · TypeScript · Vite · Tailwind CSS' },
-  { placeholder: 'hackathon website', name: 'tidalTAMU Fall 2025', href: 'https://github.com/tidal-tamu/fall-2025', description: 'The event website for tidalTAMU’s Fall 2025 hackathon.', meta: 'TypeScript · hackathon · event website' },
-]
+export const featuredProjects = [
+  {
+    slug: 'snippet',
+    name: 'snippet',
+    description:
+      'Local AI for the text on your screen. Select a passage, use a shortcut, and keep working with a small popup beside your work.',
+    stack: 'Rust · Tauri · React · Ollama · Windows APIs',
+    image: '/images/projects/snippet.webp',
+    imageAlt: 'Snippet answering a question about selected text beside a browser article',
+    github: 'https://github.com/zavayu/snippet',
+    link: {
+      label: 'Windows releases',
+      url: 'https://github.com/zavayu/snippet/releases',
+    },
+    overview: [
+      {
+        title: 'The idea',
+        description:
+          'Bring AI to the context you are already working in, instead of moving that context to another application.',
+      },
+      {
+        title: 'The experience',
+        description:
+          'Explain, summarize, or refine selected text; ask about a screen capture; then continue the conversation in a compact popup.',
+      },
+      {
+        title: 'Under the hood',
+        description:
+          'A Rust and Tauri desktop application connects Windows accessibility and OCR APIs with Ollama. React and TypeScript power the interface.',
+      },
+    ],
+    imageWidth: 880,
+    imageHeight: 740,
+  },
+  {
+    slug: 'tidaltamu',
+    name: 'tidalTAMU website',
+    description:
+      'A public home for a community building with AI and machine learning. Events, hackathons, and club initiatives, all in one place.',
+    stack: 'React · TypeScript · Vite · Tailwind CSS',
+    image: '/images/projects/tidaltamu.webp',
+    imageAlt:
+      'The tidalTAMU website introducing its AI and machine learning community at Texas A&M',
+    github: 'https://github.com/tidal-tamu/club-website',
+    link: {
+      label: 'Visit website',
+      url: 'https://www.tidaltamu.com/',
+    },
+    overview: [
+      {
+        title: 'The idea',
+        description:
+          'Give students a clear entry point to the club, its community, and the things it is organizing.',
+      },
+      {
+        title: 'The experience',
+        description:
+          'Explore upcoming hackathons, find community activities and workshops, meet the team, and get involved.',
+      },
+      {
+        title: 'Under the hood',
+        description:
+          'A React and TypeScript website built with Vite and Tailwind CSS. The public repository contains the source and contribution workflow.',
+      },
+    ],
+    imageWidth: 1440,
+    imageHeight: 1000,
+  },
+];
+
+export const moreProjects = [
+  {
+    name: 'MLLM-IPI',
+    description:
+      'A local research pipeline for controlled experiments on image-based prompt injection attacks against multimodal language models.',
+    stack: 'Python · Qwen-VL · SAM · Streamlit',
+    url: 'https://github.com/zavayu/mllm-ipi',
+  },
+  {
+    name: 'Harness Trace',
+    description:
+      'Reconstructing agent sessions, turns, inference, and tool-call relationships from local JSONL traces.',
+    stack: 'AI agents · Trace analysis · Developer tooling',
+    url: 'https://github.com/zavayu/harness-trace',
+  },
+  {
+    name: 'wtop',
+    description:
+      'An htop-inspired Windows terminal monitor for live system and process information.',
+    stack: 'Rust · Windows APIs · Terminal UI',
+    url: 'https://github.com/zavayu/wtop',
+  },
+  {
+    name: 'AIsle0',
+    description:
+      'Real-time aircraft turnaround inspection and coordination, built with agentic AI workflows.',
+    stack: '1st place · American Airlines Track · TAMUhack 2026',
+    url: 'https://github.com/sarvesh-tech/tamuhack26',
+  },
+  {
+    name: 'CreditMob',
+    description:
+      'A credit education companion with personalized roadmaps and recommendations for financial goals.',
+    stack: 'React · TypeScript · Firebase · Gemini AI',
+    url: 'https://github.com/zavayu/CreditMob',
+  },
+  {
+    name: 'ProdigyPM',
+    description:
+      'A product management workspace for backlog planning, sprints, collaboration, and GitHub-aware insights.',
+    stack: 'React · TypeScript · Node.js · MongoDB',
+    url: 'https://github.com/zavayu/ProdigyPM',
+  },
+  {
+    name: 'tidalTAMU Fall 2025',
+    description: 'The event website for tidalTAMU’s Fall 2025 hackathon.',
+    stack: 'TypeScript · Community · Event website',
+    url: 'https://github.com/tidal-tamu/fall-2025',
+  },
+];

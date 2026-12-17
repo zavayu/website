@@ -1,16 +1,21 @@
-import { defineConfig } from 'vite'
-import { fileURLToPath, URL } from 'node:url'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
+
+function pageEntry(path) {
+  return fileURLToPath(new URL(path, import.meta.url));
+}
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   build: {
     rollupOptions: {
       input: {
-        app: fileURLToPath(new URL('./index.html', import.meta.url)),
-        fallback: fileURLToPath(new URL('./404.html', import.meta.url)),
+        home: pageEntry('./index.html'),
+        projects: pageEntry('./projects/index.html'),
+        about: pageEntry('./about/index.html'),
+        notFound: pageEntry('./404.html'),
       },
     },
   },
-})
+});

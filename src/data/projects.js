@@ -1,4 +1,4 @@
-export const featuredProjects = [
+export const projects = [
   {
     slug: 'snippet',
     name: 'snippet',
@@ -8,10 +8,11 @@ export const featuredProjects = [
     image: '/images/projects/snippet.webp',
     imageAlt: 'Snippet answering a question about selected text beside a browser article',
     github: 'https://github.com/zavayu/snippet',
-    link: {
+    primaryLink: {
       label: 'Windows releases',
       url: 'https://github.com/zavayu/snippet/releases',
     },
+    url: 'https://github.com/zavayu/snippet',
     overview: [
       {
         title: 'The idea',
@@ -33,6 +34,69 @@ export const featuredProjects = [
     imageHeight: 740,
   },
   {
+    slug: 'scope',
+    name: 'Scope',
+    description: 'A local inference debugger for GGUF models',
+    stack: 'Rust · C++ · Typescript · Windows APIs',
+    url: 'https://github.com/zavayu/scope',
+    image: '/images/projects/scope.png',
+    imageAlt: 'The Scope project, a local inference debugger for GGUF models',
+    imageWidth: 1200,
+    imageHeight: 775,
+  },
+  {
+    slug: 'wtop',
+    name: 'wtop',
+    description:
+      'An htop-inspired Windows terminal monitor for live system and process information.',
+    stack: 'Rust · Windows APIs · Terminal UI',
+    url: 'https://github.com/zavayu/wtop',
+    image: '/images/projects/wtop.png',
+    imageAlt: 'The wtop project, an htop-inspired Windows terminal monitor for live system and process information.',
+    imageWidth: 1200,
+    imageHeight: 775,
+  },
+  {
+    slug: 'mllm-ipi',
+    name: 'MLLM-IPI',
+    description:
+      'A local research pipeline for controlled experiments on image-based prompt injection attacks against multimodal language models.',
+    stack: 'Python · Qwen-VL · SAM · Streamlit',
+    url: 'https://github.com/zavayu/mllm-ipi',
+  },
+  {
+    slug: 'harness-trace',
+    name: 'Harness Trace',
+    description:
+      'Reconstructing agent sessions, turns, inference, and tool-call relationships from local JSONL traces.',
+    stack: 'AI agents · Trace analysis · Developer tooling',
+    url: 'https://github.com/zavayu/harness-trace',
+  },
+  {
+    slug: 'aisle0',
+    name: 'AIsle0',
+    description:
+      'Real-time aircraft turnaround inspection and coordination, built with agentic AI workflows.',
+    stack: '1st place · American Airlines Track · TAMUhack 2026',
+    url: 'https://github.com/sarvesh-tech/tamuhack26',
+    image: '/images/projects/aisle0.jpg',
+    imageAlt: 'The AIsle0 project, a real-time aircraft turnaround inspection and coordination tool.',
+    imageWidth: 1200,
+    imageHeight: 775,
+  },
+  {
+    slug: 'creditmob',
+    name: 'CreditMob',
+    description:
+      'A credit education companion with personalized roadmaps and recommendations for financial goals.',
+    stack: 'React · TypeScript · Firebase · Gemini AI',
+    url: 'https://github.com/zavayu/CreditMob',
+    image: '/images/projects/creditmob.jpg',
+    imageAlt: 'The CreditMob project, a credit education companion with personalized roadmaps and recommendations for financial goals.',
+    imageWidth: 1200,
+    imageHeight: 775,
+  },
+  {
     slug: 'tidaltamu',
     name: 'tidalTAMU website',
     description:
@@ -42,79 +106,41 @@ export const featuredProjects = [
     imageAlt:
       'The tidalTAMU website introducing its AI and machine learning community at Texas A&M',
     github: 'https://github.com/tidal-tamu/club-website',
-    link: {
+    primaryLink: {
       label: 'Visit website',
       url: 'https://www.tidaltamu.com/',
     },
-    overview: [
-      {
-        title: 'The idea',
-        description:
-          'Give students a clear entry point to the club, its community, and the things it is organizing.',
-      },
-      {
-        title: 'The experience',
-        description:
-          'Explore upcoming hackathons, find community activities and workshops, meet the team, and get involved.',
-      },
-      {
-        title: 'Under the hood',
-        description:
-          'A React and TypeScript website built with Vite and Tailwind CSS. The public repository contains the source and contribution workflow.',
-      },
-    ],
+    url: 'https://www.tidaltamu.com/',
     imageWidth: 1440,
     imageHeight: 1000,
   },
-];
-
-export const moreProjects = [
   {
-    name: 'MLLM-IPI',
-    description:
-      'A local research pipeline for controlled experiments on image-based prompt injection attacks against multimodal language models.',
-    stack: 'Python · Qwen-VL · SAM · Streamlit',
-    url: 'https://github.com/zavayu/mllm-ipi',
-  },
-  {
-    name: 'Harness Trace',
-    description:
-      'Reconstructing agent sessions, turns, inference, and tool-call relationships from local JSONL traces.',
-    stack: 'AI agents · Trace analysis · Developer tooling',
-    url: 'https://github.com/zavayu/harness-trace',
-  },
-  {
-    name: 'wtop',
-    description:
-      'An htop-inspired Windows terminal monitor for live system and process information.',
-    stack: 'Rust · Windows APIs · Terminal UI',
-    url: 'https://github.com/zavayu/wtop',
-  },
-  {
-    name: 'AIsle0',
-    description:
-      'Real-time aircraft turnaround inspection and coordination, built with agentic AI workflows.',
-    stack: '1st place · American Airlines Track · TAMUhack 2026',
-    url: 'https://github.com/sarvesh-tech/tamuhack26',
-  },
-  {
-    name: 'CreditMob',
-    description:
-      'A credit education companion with personalized roadmaps and recommendations for financial goals.',
-    stack: 'React · TypeScript · Firebase · Gemini AI',
-    url: 'https://github.com/zavayu/CreditMob',
-  },
-  {
+    slug: 'prodigypm',
     name: 'ProdigyPM',
     description:
       'A product management workspace for backlog planning, sprints, collaboration, and GitHub-aware insights.',
     stack: 'React · TypeScript · Node.js · MongoDB',
     url: 'https://github.com/zavayu/ProdigyPM',
+    image: '/images/projects/prodigypm.jpg',
+    imageAlt: 'The ProdigyPM project, a product management workspace for backlog planning, sprints, collaboration, and GitHub-aware insights.',
+    imageWidth: 1200,
+    imageHeight: 775,
   },
   {
+    slug: 'tidaltamu-fall-2025',
     name: 'tidalTAMU Fall 2025',
     description: 'The event website for tidalTAMU’s Fall 2025 hackathon.',
     stack: 'TypeScript · Community · Event website',
     url: 'https://github.com/tidal-tamu/fall-2025',
   },
-];
+].map((project) => ({
+  image: '/images/projects/default.svg',
+  imageAlt: '',
+  imageWidth: 1200,
+  imageHeight: 775,
+  showReadMore: true,
+  ...project,
+  github:
+    project.github ??
+    (project.url?.startsWith('https://github.com/') ? project.url : undefined),
+}));

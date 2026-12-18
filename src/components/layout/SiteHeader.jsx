@@ -15,7 +15,16 @@ export default function SiteHeader({ currentPath }) {
       </a>
       <nav aria-label="Main navigation">
         {navigation.map(({ href, label }) => (
-          <a key={href} href={href} aria-current={currentPath === href ? 'page' : undefined}>
+          <a
+            key={href}
+            href={href}
+            aria-current={
+              currentPath === href ||
+              (href === '/projects' && currentPath.startsWith('/projects/'))
+                ? 'page'
+                : undefined
+            }
+          >
             {label}
           </a>
         ))}

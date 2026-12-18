@@ -8,7 +8,7 @@ export default function HomePage() {
     <main id="main" className="home-page" tabIndex={-1}>
       <section className="home-artwork" aria-labelledby="home-title">
         <h1 id="home-title" className="sr-only">
-          {profile.name} — Software Engineer
+          {profile.name}
         </h1>
         <NameArtwork />
         <div className="artwork-caption">

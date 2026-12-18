@@ -117,7 +117,6 @@ h1 {
   .social-links a,
   .page-links a,
   .project-actions a,
-  .project-overview summary,
   .about-links a {
     min-height: 44px;
     align-items: center;

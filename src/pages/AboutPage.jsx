@@ -1,5 +1,4 @@
 import { profile } from '../data/profile.js';
-import { notes } from '../data/notes.js';
 import Arrow from '../components/Arrow.jsx';
 import ExternalLink from '../components/ExternalLink.jsx';
 
@@ -45,17 +44,6 @@ export default function AboutPage() {
             decoding="async"
           />
         </figure>
-      </section>
-      <section className="personal-notes" aria-labelledby="notes-heading">
-        <h2 id="notes-heading">Patch notes</h2>
-        <div>
-          {notes.map((note) => (
-            <article key={note.date}>
-              <time dateTime={note.date}>{note.displayDate}</time>
-              <p>{note.text}</p>
-            </article>
-          ))}
-        </div>
       </section>
       <div className="about-links">
         <a className="text-link" href="/projects">

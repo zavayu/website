@@ -1,0 +1,30 @@
+.name-artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  overflow: visible;
+  stroke-width: 2px;
+}
+.name-letter {
+  touch-action: pan-y;
+  cursor: pointer;
+}
+.name-letter:focus {
+  outline: none;
+}
+.name-letter:focus-visible > rect {
+  stroke: var(--ink);
+  stroke-width: 0.8px;
+  stroke-dasharray: 3 4;
+}
+@media (max-width: 600px) {
+  .name-artwork {
+    stroke-width: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name-letter {
+    cursor: default;
+  }
+}

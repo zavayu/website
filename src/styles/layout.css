@@ -38,6 +38,56 @@
   text-underline-offset: 7px;
   text-decoration-thickness: 1px;
 }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.theme-toggle-icons {
+  --theme-icon-size: 28px;
+  --theme-icon-gap: 2px;
+  position: relative;
+  display: inline-flex;
+  gap: var(--theme-icon-gap);
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.theme-toggle-icons::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: var(--theme-icon-size);
+  height: var(--theme-icon-size);
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 240ms ease;
+}
+.theme-toggle[aria-checked='true'] .theme-toggle-icons::before {
+  transform: translateX(calc(var(--theme-icon-size) + var(--theme-icon-gap)));
+}
+.theme-toggle-icons svg {
+  position: relative;
+  width: var(--theme-icon-size);
+  height: var(--theme-icon-size);
+  padding: 5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: color 160ms ease;
+}
+.theme-toggle[aria-checked='false'] .theme-toggle-sun,
+.theme-toggle[aria-checked='true'] .theme-toggle-moon {
+  color: var(--paper);
+}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -93,8 +143,11 @@
   line-height: 1.6;
 }
 @media (max-width: 900px) {
+  .site-header {
+    gap: 20px;
+  }
   .site-header > nav {
-    gap: 23px;
+    gap: 18px;
   }
   .site-shell {
     --gutter: 32px;
@@ -104,9 +157,6 @@
   }
 }
 @media (max-width: 600px) {
-  :root {
-    scrollbar-gutter: stable;
-  }
   :root:has(.site-menu[open]) {
     overflow: hidden;
   }
@@ -217,6 +267,10 @@
     font-size: clamp(28px, 8vw, 44px);
     line-height: 1.2;
     letter-spacing: -0.025em;
+  }
+  .site-menu .theme-toggle {
+    justify-self: start;
+    margin-top: 12px;
   }
   @starting-style {
     .site-menu[open] {

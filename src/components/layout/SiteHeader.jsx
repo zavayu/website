@@ -1,5 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { profile } from '../../data/profile.js';
+import {
+  getTheme,
+  NIGHT_SIGNAL_THEME,
+  ORIGINAL_THEME,
+  setTheme,
+  subscribeToTheme,
+} from '../../theme.js';
 import ExternalLink from '../ExternalLink.jsx';
 
 const navigation = [
@@ -7,6 +14,32 @@ const navigation = [
   { href: '/projects', label: 'Projects' },
   { href: '/about', label: 'About' },
 ];
+
+function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribeToTheme, getTheme);
+  const dark = theme === NIGHT_SIGNAL_THEME;
+
+  return (
+    <button
+      className="theme-toggle"
+      type="button"
+      role="switch"
+      aria-label="Dark mode"
+      aria-checked={dark}
+      onClick={() => setTheme(dark ? ORIGINAL_THEME : NIGHT_SIGNAL_THEME)}
+    >
+      <span className="theme-toggle-icons" aria-hidden="true">
+        <svg className="theme-toggle-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+        </svg>
+        <svg className="theme-toggle-moon" viewBox="0 0 24 24">
+          <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" />
+        </svg>
+      </span>
+    </button>
+  );
+}
 
 function Navigation({ currentPath, onNavigate }) {
   return (
@@ -29,6 +62,7 @@ function Navigation({ currentPath, onNavigate }) {
       <ExternalLink href={profile.resume} onClick={onNavigate}>
         Resume
       </ExternalLink>
+      <ThemeToggle />
     </nav>
   );
 }

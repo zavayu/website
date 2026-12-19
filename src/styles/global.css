@@ -54,6 +54,7 @@ svg {
 }
 html {
   scrollbar-color: var(--scrollbar-thumb) var(--paper);
+  scrollbar-gutter: stable;
   scroll-padding-top: 24px;
 }
 a:focus-visible,

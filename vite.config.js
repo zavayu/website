@@ -1,10 +1,15 @@
-import { defineConfig } from 'vite';
+﻿import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { projects } from './src/data/projects.js';
 
 function pageEntry(path) {
   return fileURLToPath(new URL(path, import.meta.url));
+}
+
+function hasProjectMarkdown(slug) {
+  return existsSync(fileURLToPath(new URL(`./src/content/projects/${slug}.md`, import.meta.url)));
 }
 
 function projectRoutePages() {
@@ -18,6 +23,7 @@ function projectRoutePages() {
       }
 
       for (const { slug } of projects) {
+        if (!hasProjectMarkdown(slug)) continue;
         this.emitFile({
           type: 'asset',
           fileName: `projects/${slug}/index.html`,

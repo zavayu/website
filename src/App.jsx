@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import SiteLayout from './components/layout/SiteLayout.jsx';
 import HomePage from './pages/HomePage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
@@ -7,6 +7,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import { pageMetadata } from './data/pageMetadata.js';
 import { projects } from './data/projects.js';
 import ProjectArticlePage from './pages/ProjectArticlePage.jsx';
+import { projectMarkdownBySlug } from './components/projects/ProjectMarkdown.jsx';
 
 const pages = {
   '/': HomePage,
@@ -15,7 +16,7 @@ const pages = {
 };
 
 const notFoundMetadata = {
-  title: 'Page not found — Zavier Vega-Yu',
+  title: 'Page not found â€” Zavier Vega-Yu',
   description: 'Explore projects and learn about Zavier Vega-Yu.',
 };
 
@@ -25,13 +26,13 @@ export default function App() {
   const projectSlug = currentPath.startsWith('/projects/')
     ? currentPath.slice('/projects/'.length)
     : null;
-  const project = projects.find(({ slug }) => slug === projectSlug);
+  const project = projects.find(({ slug }) => slug === projectSlug && projectMarkdownBySlug[slug]);
   const Page = project
     ? ProjectArticlePage
     : pages[currentPath] ?? NotFoundPage;
   const metadata = project
     ? {
-        title: `${project.name} — Projects — Zavier Vega-Yu`,
+        title: `${project.name} â€” Projects â€” Zavier Vega-Yu`,
         description: project.description,
       }
     : pageMetadata[currentPath] ?? notFoundMetadata;
@@ -49,3 +50,4 @@ export default function App() {
     </SiteLayout>
   );
 }
+

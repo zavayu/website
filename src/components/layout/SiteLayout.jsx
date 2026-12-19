@@ -9,7 +9,7 @@ export default function SiteLayout({ currentPath, children }) {
       </a>
       <SiteHeader currentPath={currentPath} />
       {children}
-      <SiteFooter />
+      <SiteFooter showMobileSocialLinks={currentPath === '/'} />
     </div>
   );
 }

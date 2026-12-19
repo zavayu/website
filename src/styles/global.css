@@ -9,13 +9,8 @@
   font-family: CursorGothic, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-synthesis: none;
   font-weight: 400;
-  color: #26251e;
-  background: #edece8;
-  --paper: #edece8;
-  --ink: #26251e;
-  --muted: #6d6a61;
-  --rule: #d1cfc7;
-  --focus: #2268ff;
+  color: var(--ink);
+  background: var(--paper);
   --gutter: clamp(24px, 5.4vw, 80px);
 }
 * {
@@ -55,10 +50,10 @@ svg {
   flex-shrink: 0;
 }
 ::selection {
-  background: #26251e26;
+  background: var(--selection);
 }
 html {
-  scrollbar-color: #aaa79e var(--paper);
+  scrollbar-color: var(--scrollbar-thumb) var(--paper);
   scroll-padding-top: 24px;
 }
 a:focus-visible,
@@ -113,7 +108,7 @@ h1 {
   transform: translateX(3px);
 }
 @media (pointer: coarse) {
-  .site-header nav > a,
+  .site-header > nav > a,
   .social-links a,
   .page-links a,
   .project-actions a,

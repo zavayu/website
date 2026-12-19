@@ -52,7 +52,10 @@
 }
 .social-links a {
   text-decoration: underline;
-  text-decoration-color: #cbc8bf;
+  text-decoration-color: var(--social-rule);
+}
+.site-footer--home .social-links {
+  display: none;
 }
 @media (min-width: 1400px) {
   .home-page {
@@ -83,8 +86,8 @@
 @media (max-width: 600px) {
   .home-page {
     justify-content: flex-start;
-    padding-top: 55px;
-    padding-bottom: 42px;
+    padding-top: clamp(50px, 8svh, 72px);
+    padding-bottom: 36px;
   }
   .artwork-caption {
     margin-top: 24px;
@@ -93,8 +96,7 @@
   }
   .home-intro {
     grid-template-columns: 1fr;
-    gap: 28px;
-    margin-top: 40px;
+    margin-top: 36px;
   }
   .intro-statement {
     font-size: 25px;
@@ -111,17 +113,27 @@
     gap: 15px 22px;
     margin-top: 25px;
   }
-  .social-links {
+  .home-intro .social-links,
+  .site-footer--home .site-footer-email {
+    display: none;
+  }
+  .site-footer--home .social-links {
+    display: flex;
+    flex-basis: 100%;
     justify-content: flex-start;
     font-size: 13px;
-    gap: 18px 23px;
+    gap: 0 16px;
     padding-top: 0;
+    color: var(--ink);
+  }
+  .site-footer--home .social-links a {
+    min-height: 44px;
+  }
+  .site-footer--home {
+    padding-top: 8px;
   }
 }
 @media (max-width: 360px) {
-  .home-page {
-    padding-top: 45px;
-  }
   .intro-statement {
     font-size: 23px;
   }

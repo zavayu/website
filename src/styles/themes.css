@@ -1,0 +1,73 @@
+/* The bare :root selector sets the default. data-theme can select either palette. */
+:root,
+:root[data-theme='night-signal'] {
+  color-scheme: dark;
+  --paper: #102529;
+  --ink: #ebf5ed;
+  --muted: #a7c1ba;
+  --rule: #3d5c5b;
+  --accent: #b2f8c3;
+  --focus: #b2f8c3;
+  --scrollbar-thumb: #61817e;
+  --link-rule: #61817e;
+  --social-rule: #3d5c5b;
+  --selection: #b2f8c33d;
+  --media-surface: #193437;
+  --markdown-tint: #ebf5ed;
+  --diagram-surface: #162d30;
+  --diagram-background: var(--diagram-surface);
+  --diagram-primary: #23394b;
+  --diagram-secondary: #233f34;
+  --diagram-tertiary: #422e28;
+  --diagram-note: #3e3623;
+  --diagram-actor: #1b3c3d;
+  --code-surface: #0b1c20;
+  --code-ink: #ebf5ed;
+  --syntax-comment: #91ada7;
+  --syntax-keyword: #e4cf7a;
+  --syntax-literal: #b2f8c3;
+  --syntax-title: #71d4ca;
+  --syntax-attribute: #fbaa79;
+  --syntax-meta: #c8b9f0;
+  --art-z: #fbaa79;
+  --art-a: #b2f8c3;
+  --art-v: #e4cf7a;
+  --art-e: #71d4ca;
+  --art-r: #87afdc;
+}
+
+:root[data-theme='original'] {
+  color-scheme: light;
+  --paper: #edece8;
+  --ink: #26251e;
+  --muted: #6d6a61;
+  --rule: #d1cfc7;
+  --accent: #26251e;
+  --focus: #2268ff;
+  --scrollbar-thumb: #aaa79e;
+  --link-rule: #aaa79e;
+  --social-rule: #cbc8bf;
+  --selection: #26251e26;
+  --media-surface: #e2e0d8;
+  --markdown-tint: #191918;
+  --diagram-surface: #f7f6f2;
+  --diagram-background: #f7f5ef;
+  --diagram-primary: #eceafb;
+  --diagram-secondary: #e6f2e5;
+  --diagram-tertiary: #fde8d8;
+  --diagram-note: #fff6d6;
+  --diagram-actor: #eef3ff;
+  --code-surface: #1f1f1d;
+  --code-ink: #edece8;
+  --syntax-comment: #9a9892;
+  --syntax-keyword: #f0c674;
+  --syntax-literal: #b5d68a;
+  --syntax-title: #8abeb7;
+  --syntax-attribute: #de935f;
+  --syntax-meta: #cc9ecf;
+  --art-z: #f76d18;
+  --art-a: #2c9f28;
+  --art-v: #a88d02;
+  --art-e: #2268ff;
+  --art-r: #8c89e7;
+}

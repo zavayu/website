@@ -1,7 +1,8 @@
-﻿import { createElement, useEffect, useId, useState } from 'react';
+﻿import { createElement, useEffect, useId, useState, useSyncExternalStore } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
+import { getTheme, subscribeToTheme } from '../../theme.js';
 
 const markdownFiles = import.meta.glob('../../content/projects/*.md', {
   query: '?raw',
@@ -19,6 +20,7 @@ export const projectMarkdownBySlug = Object.fromEntries(
 
 function MermaidBlock({ code }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const theme = useSyncExternalStore(subscribeToTheme, getTheme);
   const [svg, setSvg] = useState('');
   const [error, setError] = useState('');
 
@@ -28,39 +30,48 @@ function MermaidBlock({ code }) {
     async function renderDiagram() {
       try {
         const mermaid = (await import('mermaid')).default;
+        if (cancelled) return;
+
+        const styles = getComputedStyle(document.documentElement);
+        const color = (token) => styles.getPropertyValue(token).trim();
+        const ink = color('--ink');
+        const muted = color('--muted');
+        const background = color('--diagram-background');
+        const primary = color('--diagram-primary');
+        const primaryBorder = color('--art-r');
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'strict',
           theme: 'base',
           themeVariables: {
-            darkMode: false,
-            background: '#f7f5ef',
+            darkMode: styles.colorScheme === 'dark',
+            background,
             fontFamily: 'CursorGothic, Helvetica Neue, Helvetica, Arial, sans-serif',
             fontSize: '14px',
-            primaryColor: '#eceafb',
-            primaryTextColor: '#26251e',
-            primaryBorderColor: '#8C89E7',
-            secondaryColor: '#e6f2e5',
-            secondaryTextColor: '#26251e',
-            secondaryBorderColor: '#2C9F28',
-            tertiaryColor: '#fde8d8',
-            tertiaryTextColor: '#26251e',
-            tertiaryBorderColor: '#F76D18',
-            lineColor: '#6d6a61',
-            textColor: '#26251e',
-            mainBkg: '#eceafb',
-            nodeBorder: '#8C89E7',
-            clusterBkg: '#f7f5ef',
-            clusterBorder: '#d1cfc7',
-            edgeLabelBackground: '#f7f5ef',
-            noteBkgColor: '#fff6d6',
-            noteTextColor: '#26251e',
-            noteBorderColor: '#A88D02',
-            actorBkg: '#eef3ff',
-            actorBorder: '#2268FF',
-            actorTextColor: '#26251e',
-            signalColor: '#6d6a61',
-            signalTextColor: '#26251e',
+            primaryColor: primary,
+            primaryTextColor: ink,
+            primaryBorderColor: primaryBorder,
+            secondaryColor: color('--diagram-secondary'),
+            secondaryTextColor: ink,
+            secondaryBorderColor: color('--art-a'),
+            tertiaryColor: color('--diagram-tertiary'),
+            tertiaryTextColor: ink,
+            tertiaryBorderColor: color('--art-z'),
+            lineColor: muted,
+            textColor: ink,
+            mainBkg: primary,
+            nodeBorder: primaryBorder,
+            clusterBkg: background,
+            clusterBorder: color('--rule'),
+            edgeLabelBackground: background,
+            noteBkgColor: color('--diagram-note'),
+            noteTextColor: ink,
+            noteBorderColor: color('--art-v'),
+            actorBkg: color('--diagram-actor'),
+            actorBorder: color('--art-e'),
+            actorTextColor: ink,
+            signalColor: muted,
+            signalTextColor: ink,
           },
         });
         const { svg: rendered } = await mermaid.render(`mermaid-${id}`, code);
@@ -77,7 +88,7 @@ function MermaidBlock({ code }) {
     return () => {
       cancelled = true;
     };
-  }, [code, id]);
+  }, [code, id, theme]);
 
   if (error) {
     return (

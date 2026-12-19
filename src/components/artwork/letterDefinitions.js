@@ -16,7 +16,7 @@ const definitions = [
     scaleX: 0.94,
     scaleY: 1.02,
     offsetY: 4,
-    stroke: '#F76D18',
+    stroke: 'var(--art-z)',
   },
   {
     character: 'a',
@@ -27,7 +27,7 @@ const definitions = [
     scaleY: 1.02,
     gapBefore: -86,
     offsetY: 4,
-    stroke: '#2C9F28',
+    stroke: 'var(--art-a)',
   },
   {
     character: 'v',
@@ -39,7 +39,7 @@ const definitions = [
     scaleY: 1.02,
     gapBefore: -50,
     offsetY: 4,
-    stroke: '#A88D02',
+    stroke: 'var(--art-v)',
     introDuration: 2200,
     // The resting curve collapses into a V; hover opens its two loops.
     hoverPhase: -Math.PI / 4,
@@ -62,7 +62,7 @@ const definitions = [
     phaseOffset: Math.PI / 2,
     gapBefore: -83,
     offsetY: 4,
-    stroke: '#2268FF',
+    stroke: 'var(--art-e)',
   },
   {
     character: 'r',
@@ -78,7 +78,7 @@ const definitions = [
     gapBefore: -60,
     offsetX: 10,
     offsetY: -2,
-    stroke: '#8C89E7',
+    stroke: 'var(--art-r)',
   },
 ];
 

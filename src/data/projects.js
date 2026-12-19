@@ -54,6 +54,10 @@ export const projects = [
       'Reconstructing agent sessions, turns, inference, and tool-call relationships from local JSONL traces.',
     stack: 'AI agents · Trace analysis · Developer tooling',
     url: 'https://github.com/zavayu/harness-trace',
+    image: '/images/projects/harness-trace.png',
+    imageAlt: 'The Harness Trace project, reconstructing agent sessions, turns, inference, and tool-call relationships from local JSONL traces.',
+    imageWidth: 1200,
+    imageHeight: 775,
   },
   {
     slug: 'aisle0',

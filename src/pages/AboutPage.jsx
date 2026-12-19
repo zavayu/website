@@ -17,22 +17,12 @@ export default function AboutPage() {
               </a>
               .
             </p>
-            <p>When I'm not staring at code, you can find me doomscrolling, hiking, or playing the tuba!</p>
-          </div>
-          <div className="background">
-            <h2>A little background</h2>
             <p>
-              Building tools and organizing hackathons with{' '}
-              <a href="https://www.tidaltamu.com/" target="_blank" rel="noopener noreferrer">
-                tidalTAMU
-              </a>
-              .
+              I'm especially passionate about cloud computing, networking, distributed systems, and AI research.
+              Many of the personal projects I work on are focused on these areas and their intersections.
             </p>
-            <p>Previously interned at Oracle and HPE.</p>
-            <a className="text-link" href={`mailto:${profile.email}`}>
-              Feel free to say hello
-              <Arrow />
-            </a>
+            <p>When I'm not staring at code, you can find me doomscrolling, hiking, or playing the tuba!</p>
+
           </div>
         </div>
         <figure className="portrait">
@@ -46,6 +36,10 @@ export default function AboutPage() {
         </figure>
       </section>
       <div className="about-links">
+        <a className="text-link" href={`mailto:${profile.email}`}>
+          Say hello
+          <Arrow />
+        </a>
         <a className="text-link" href="/projects">
           See what I’ve been building
           <Arrow direction="right" />

@@ -16,7 +16,7 @@ const pages = {
 };
 
 const notFoundMetadata = {
-  title: 'Page not found â€” Zavier Vega-Yu',
+  title: 'Page not found - Zavier Vega-Yu',
   description: 'Explore projects and learn about Zavier Vega-Yu.',
 };
 
@@ -32,7 +32,7 @@ export default function App() {
     : pages[currentPath] ?? NotFoundPage;
   const metadata = project
     ? {
-        title: `${project.name} â€” Projects â€” Zavier Vega-Yu`,
+        title: `${project.name} - Zavier Vega-Yu`,
         description: project.description,
       }
     : pageMetadata[currentPath] ?? notFoundMetadata;

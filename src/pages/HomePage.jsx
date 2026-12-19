@@ -19,7 +19,7 @@ export default function HomePage() {
       <section className="home-intro" aria-label="Introduction and contact">
         <div>
           <p className="intro-statement">
-            I like building things.
+            I build products.
             <br />
             From useful tools to thoughtful interfaces.
           </p>
@@ -30,7 +30,7 @@ export default function HomePage() {
             </a>
             .
             <br />
-             Previously interned at {' '}
+             Previous SWE intern at {' '}
             <a href="https://www.oracle.com/" target="_blank" rel="noopener noreferrer">
               Oracle
             </a>

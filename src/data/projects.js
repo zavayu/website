@@ -13,23 +13,6 @@ export const projects = [
       url: 'https://github.com/zavayu/snippet/releases',
     },
     url: 'https://github.com/zavayu/snippet',
-    overview: [
-      {
-        title: 'The idea',
-        description:
-          'Bring AI to the context you are already working in, instead of moving that context to another application.',
-      },
-      {
-        title: 'The experience',
-        description:
-          'Explain, summarize, or refine selected text; ask about a screen capture; then continue the conversation in a compact popup.',
-      },
-      {
-        title: 'Under the hood',
-        description:
-          'A Rust and Tauri desktop application connects Windows accessibility and OCR APIs with Ollama. React and TypeScript power the interface.',
-      },
-    ],
     imageWidth: 880,
     imageHeight: 740,
   },

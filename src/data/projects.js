@@ -17,6 +17,14 @@ export const projects = [
     imageHeight: 740,
   },
   {
+    slug: 'concord',
+    name: 'Concord',
+    description:
+      'A distributed inference engine for consumer hardware',
+    stack: 'Rust · C++ · Python · Cuda · Vulkan',
+    url: 'https://github.com/zavayu/concord',
+  },
+  {
     slug: 'scope',
     name: 'Scope',
     description: 'A local inference debugger for GGUF models',
@@ -112,13 +120,6 @@ export const projects = [
     imageAlt: 'The ProdigyPM project, a product management workspace for backlog planning, sprints, collaboration, and GitHub-aware insights.',
     imageWidth: 1200,
     imageHeight: 775,
-  },
-  {
-    slug: 'tidaltamu-fall-2025',
-    name: 'tidalTAMU Fall 2025',
-    description: 'The event website for tidalTAMU’s Fall 2025 hackathon.',
-    stack: 'TypeScript · Community · Event website',
-    url: 'https://github.com/tidal-tamu/fall-2025',
   },
 ].map((project) => ({
   image: '/images/projects/default.svg',

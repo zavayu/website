@@ -4,17 +4,19 @@
 
 ![Demo of snippet running](/images/projects/snippet-demo.gif)
 
-I use AI extensively throughout the day, especially when I'm programming. But a surprising number of my interactions with AI are just quick questions. I'll come across a word I don't recognize, a sentence I don't quite understand, or a piece of code I want explained.
+I use AI extensively throughout my day. Interacting with frontier models has become second nature for me. Whether I'm coding, researching, responding to emails, or managing my student org. Language models have become a fundamental part of how I work.
 
-Most of these questions don't need a frontier model. They also don't need their own permanent chat.
+But as I've incorporated AI more deeply into my workflow, I've become more aware of the limitations of how we access it. Many of my interactions with AI are brief. I come across a technical term I don't understand, a passage in a research paper that's too verbose for me to process, or maybe a piece of code I need explained.
 
-That's why I built **Snippet**, a desktop application that lets me ask a local language model about whatever I'm working on.
+These interactions don't require a frontier model. They also don't need their own permanent chat that clutters my workspace.
+
+That's why I built **Snippet**, a desktop application that lets me ask a local language model about whatever I'm working on across any application.
 
 ## The problem with how I use AI
 
 Now that usage-metered ChatGPT conversations draw from the same allowance as Codex, I've become a lot more conscious of how I spend my usage. Tokens are a modern-day gemstone, and unlike mega coorperations, I don't have the budget to spend millions on inference. I'd rather save it for long coding sessions or research than spend it on a conversation that lasts two turns.
 
-This comes up quite often when I'm working in Codex. I'll be halfway through an engineering discussion and come across a technical term I'm unfamiliar with. I could ask Codex what it means, but I don't particularly want that exchange sitting in the context of a thread dedicated to solving a different problem.
+This comes up quite often when I'm working with Codex. I'll be halfway through an engineering discussion and come across a technical term I'm unfamiliar with. I could ask Codex what it means, but I don't particularly want that exchange sitting in the context of a thread dedicated to solving a different problem.
 
 I could also open a new ChatGPT conversation, copy the text over, and ask there. That works, but it still requires switching applications and, depending on the model, spending some of my shared usage.
 
@@ -22,13 +24,11 @@ What I wanted was a throwaway chat. I could ask my question, get an answer, and 
 
 ## Why are we renting intelligence?
 
-Beyond the practical inconvenience, there's a broader aspect of modern AI that has always bothered me: the idea that we have to continuously rent access to intelligence. I own a computer with a fairly capable GPU, yet most of my AI interactions involve sending a request to someone else's computer and paying for the privilege.
+Beyond the practical inconvenience, there's a broader aspect of modern AI that has always bothered me: the idea that we have to continuously rent access to intelligence. The moment the Anthropic or OpenAI servers go down, millions of developers instantly lose their productivity. This has never sat right with me.
 
-There are good reasons to use cloud inference. I still want access to the best available models for difficult programming and research tasks. But for a question I could answer with a small model running on my own machine, why am I paying someone else to run it?
+I own a computer with a fairly capable GPU, yet most of my AI interactions involve sending a request to someone else's computer and paying for the privilege. There are good reasons to use cloud inference. I still want access to the best available models for difficult programming and research tasks. But for a question I could answer with a small model running on my own machine, why am I paying someone else to run it?
 
-Local inference isn't free either. Hardware and electricity cost money, and the models I can run at home have limitations. Still, once I have the hardware and a model, I can use it without worrying about hitting a usage cap. I can also choose which model to run and keep the content I submit for local inference on my own machine.
-
-I'm convinced local inference is the future of personal AI. As open-weight models get better and consumer hardware improves, I expect more of the work we currently send to remote servers to happen on our own devices.
+I believe local inference is the future of personal AI. As open-weight models get better and consumer hardware improves, I expect more of the work we currently send to remote servers to happen on our own devices.
 
 ## Bringing AI into the desktop
 
@@ -84,11 +84,13 @@ I kept inference separate from the application so I could experiment with differ
 
 ## Capturing selected text
 
-How do you programmatically retrieve the text someone has highlighted in another Windows application?
+One of the most interesting engineering challenges in building Snippet started with a deceptively simple question:
+
+*How do you retrieve the text a user has highlighted?*
 
 Different applications expose their text differently. A browser, a PDF reader, and a native Windows application might all provide different levels of access through the operating system's accessibility APIs. Even an application that supports those APIs may not expose its current selection.
 
-I use several capture mechanisms to account for that.
+To address this, I implemented a layered capture mechanism using Windows accessibility interfaces and clipboard-based fallbacks.
 
 ```mermaid
 flowchart TD
@@ -112,35 +114,41 @@ I wanted to avoid asking users to install a plugin for every application they us
 
 ## Running language models locally
 
-Ollama handles the actual inference, including model loading and hardware utilization. I use Tokio in the Rust backend to manage asynchronous requests and pass streamed response chunks to the React frontend as Ollama generates them.
+Given that snippet is meant for a single user on consumer hardware, I felt Ollama was the best inference engine to use. Ollama handles the actual inference, including model loading and hardware utilization. I use Tokio in the Rust backend to manage asynchronous requests and pass streamed response chunks to the React frontend as Ollama generates them.
 
-Streaming matters on a local machine, where the speed of generation can vary considerably depending on the model and hardware. I also wanted users to be able to stop a response midway through generation, particularly if a model has misunderstood a question. They can then follow up in the same conversation or start over.
+Generated tokens are streamed from the inference runtime through the backend and into the frontend, allowing users to begin reading responses before generation is complete. Users can also interrupt ongoing generation and continue conversations with previously established context.
 
-Working with different models became particularly interesting once I started supporting screenshots.
+Separating the application from the underlying inference runtime allows users to experiment with different models based on their available hardware and desired capabilities.
+
+However, supporting different models introduced some interesting challenges of its own.
 
 ## Giving AI eyes
 
-One of the first models I experimented with was `gemma4:e4b`. I liked the idea of having a small multimodal model that could run on consumer hardware, but in my testing, its image processing was terrible. It could rarely make out text in screenshots, even when I could read the text perfectly well myself.
+One of the most challenging aspects of building Snippet was figuring out how to give smaller language models useful visual context.
+
+Not everything displayed on a desktop is accessible through text selection. Sometimes, the information I want to ask about exists in an image, a scanned document, or an application that doesn't expose its content through accessibility interfaces.
+
+The obvious solution was to capture a screenshot and pass it directly into a multimodal language model.
+
+In practice, it wasn't that simple.
+
+## When multimodal isn't enough
+
+One of the first models I experimented with was `gemma4:e4b`. I liked the idea of having a small multimodal model that could run on consumer hardware, but in my testing, its image processing was terrible. It could rarely make out text in screenshots, and would often report seeing solid colors or blurry images.
 
 That made its vision capabilities nearly useless for many of the questions I wanted to ask. Most of my screenshots contained text, and the model couldn't reason about information it couldn't read in the first place.
 
-### Building an OCR pipeline
+## Building an OCR pipeline
 
-I decided to handle text recognition separately using optical character recognition (OCR). A screenshot could first be processed by an OCR system, and the extracted text could be passed to a language model as part of its prompt.
+To address the issue of image processing, I decided to handle text recognition separately using optical character recognition (OCR). A screenshot could first be processed by an OCR system, and the extracted text could be passed to the language model as part of its prompt.
 
 This worked around the limitations I had encountered with smaller multimodal models. It even made it possible to use text-only models to answer questions about screenshots, provided the relevant information could be captured as text.
 
-### When OCR becomes unnecessary
+## When OCR becomes unnecessary
 
 As I experimented with larger vision-language models, I ran into the opposite problem. They were often perfectly capable of reading the screenshots on their own. Feeding them OCR output meant I was doing work they didn't need me to do.
 
 With a model-based OCR pipeline, I also had to load two models: the OCR model and the model answering the question. Keeping both loaded takes up memory, while swapping them in and out adds latency. On a consumer GPU, that can make quite a difference.
-
-| Approach | Advantages | Limitations |
-|---|---|---|
-| Small multimodal model | Lower memory requirements and direct image input | Can struggle with text recognition |
-| OCR + language model | Improves access to text in screenshots and supports text-only models | Additional processing and potential model-loading overhead |
-| Larger multimodal model | Direct visual understanding without a separate OCR stage | Higher memory and computational requirements |
 
 Native Windows OCR offers another option because it doesn't require loading a separate language or vision model through Ollama.
 
@@ -150,18 +158,24 @@ I had written an entire pipeline to compensate for a model's shortcomings, only 
 
 ## Making the most of smaller models
 
-I think there's a tendency to solve problems with AI by reaching for a bigger model. Working with local models has made me question that approach.
+One of the realities of building local AI applications is that you can't assume access to unlimited computational resources. Consumer hardware has finite memory, limited compute capacity, and varying inference performance. A model that runs comfortably on a dedicated desktop GPU may struggle on a laptop.
 
 For Snippet, the user has often already identified the relevant context simply by highlighting it. The model may need to explain a single function or a paragraph rather than reason across an entire codebase or document. In those cases, a small model with the right context can be enough.
 
-The OCR experiment also showed me how much the representation of that context affects the result. Sometimes a preprocessing step makes a small model useful. Sometimes it's more efficient to let a larger model handle the work directly. I expect this kind of decision to matter even more as I give Snippet more capabilities.
+My experience with OCR reinforced this idea. A model's limitations can sometimes be addressed by improving the information it receives rather than replacing the model itself. But those improvements need to be evaluated against their own computational costs.
+
+The OCR experiment also showed me how much the representation of that context affects the result. Sometimes a preprocessing step makes a small model useful, while sometimes it's more efficient to let a larger model handle the work directly.
+
+Working on snippet has shown me that local AI is as much a systems engineering problem as it is a machine learning problem.
+
+I believe there's significant room for innovation in the infrastructure surrounding language models, not just in the models themselves.
 
 ## What's next for Snippet?
 
-I'd eventually like Snippet to become a desktop assistant that can do more than answer questions about selected content.
+As the harness contained by snippet grows, I see more of an opportunity to give snippet agentic capabilities. Rather than simply answering a user question, I think it would be cool if snippet was given acess to tools and the ability to perform actions on your desktop.
 
-For example, if I highlight a sentence in a research paper and ask what it means, the sentence alone may not contain enough information to answer the question. I'd like Snippet to be able to locate the PDF and retrieve relevant passages on its own. I also want to experiment with having it navigate an application, find a file, or open a program for me.
+For example, sometimes I find myself navigating a new website, and I can't find the page or tab I'm looking for. I imagine that I could invoke snippet, tell it "take me to the settings page", and snippet would navigate to the page for you.
 
-What's interesting to me is whether I can make these features work well with locally hosted models. Rather than expecting a small model to figure out every detail of interacting with Windows, I want to give it a set of tools with well-defined inputs and outputs. The model can decide which tool to call; the Rust backend can handle the execution and enforce permissions. These are capabilities I want to explore in future versions.
+The main limitation here is again the fact that snippet is a local application. Computer use in frontier models consumes a tremendous amount of tokens and is often slow since the model needs to interact with the computer, process a screenshot of the screen, compute the next steps, and repeat. 
 
-I still expect to use Codex for serious engineering work. But I'd love for most of my everyday interactions with AI to happen on the computer I already own, and I think Snippet is a good starting point.
+Regardless, there's plenty of potential for snippet to grow, and I since I use snippet fairly often, I'm constantly thinking of ways it could improve.

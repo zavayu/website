@@ -4,6 +4,21 @@ import { projectMarkdownBySlug } from './ProjectMarkdown.jsx';
 
 export default function ProjectRow({ project }) {
   const hasArticle = Boolean(projectMarkdownBySlug[project.slug]);
+  const hasLaptopFrame = project.imageFrame === 'laptop';
+  const image = project.image && (
+    <img
+      src={project.image}
+      alt={project.imageAlt ?? ''}
+      width={project.imageWidth}
+      height={project.imageHeight}
+      style={{
+        objectPosition: project.imagePosition,
+        transformOrigin: project.imagePosition,
+      }}
+      decoding="async"
+      loading="lazy"
+    />
+  );
   const title = project.url ? (
     <a href={project.url} target="_blank" rel="noopener noreferrer">
       {project.name}
@@ -16,22 +31,15 @@ export default function ProjectRow({ project }) {
     <article
       className={`project-row${project.image ? ' project-row-with-image' : ''}`}
     >
-      {project.image && (
+      {image && (
         <a
-          className="project-row-image"
+          className={`project-row-image${hasLaptopFrame ? ' project-row-image-laptop' : ''}`}
           href={project.primaryLink?.url ?? project.url}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${project.name}: ${project.primaryLink?.label ?? 'Visit project'}`}
         >
-          <img
-            src={project.image}
-            alt={project.imageAlt ?? ''}
-            width={project.imageWidth}
-            height={project.imageHeight}
-            decoding="async"
-            loading="lazy"
-          />
+          {hasLaptopFrame ? <span className="project-laptop-screen">{image}</span> : image}
         </a>
       )}
       <div className="project-copy">

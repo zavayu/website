@@ -2,17 +2,40 @@ export const ORIGINAL_THEME = 'original';
 export const NIGHT_SIGNAL_THEME = 'night-signal';
 export const THEME_STORAGE_KEY = 'portfolio-theme';
 
+let themeTransition;
+
 export function getTheme() {
   return document.documentElement.dataset.theme ?? NIGHT_SIGNAL_THEME;
 }
 
 export function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  try {
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
-  } catch {
-    // The current page can still change theme when storage is blocked.
+  if (theme === getTheme()) return;
+
+  const applyTheme = () => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {}
+  };
+
+  if (
+    !document.startViewTransition ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    themeTransition
+  ) {
+    themeTransition?.skipTransition();
+    applyTheme();
+    return;
   }
+
+  document.documentElement.classList.add('theme-transition');
+  themeTransition = document.startViewTransition(applyTheme);
+  themeTransition.finished
+    .catch(() => {})
+    .finally(() => {
+      document.documentElement.classList.remove('theme-transition');
+      themeTransition = undefined;
+    });
 }
 
 export function subscribeToTheme(onChange) {

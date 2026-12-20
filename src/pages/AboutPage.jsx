@@ -36,10 +36,6 @@ export default function AboutPage() {
         </figure>
       </section>
       <div className="about-links">
-        <a className="text-link" href={`mailto:${profile.email}`}>
-          Say hello
-          <Arrow />
-        </a>
         <a className="text-link" href="/projects">
           See what I’ve been building
           <Arrow direction="right" />

@@ -96,7 +96,38 @@ h1 {
   line-height: 1.12;
   letter-spacing: -0.035em;
 }
+:root.theme-transition::view-transition-old(root),
+:root.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root.theme-transition::view-transition-new(root) {
+  animation: theme-diagonal-reveal 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+:root.theme-transition[data-theme='original']::view-transition-new(root) {
+  animation-name: theme-diagonal-reveal-reverse;
+}
+@keyframes theme-diagonal-reveal {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 0);
+  }
+  to {
+    clip-path: polygon(0 0, 200% 0, 0 200%);
+  }
+}
+@keyframes theme-diagonal-reveal-reverse {
+  from {
+    clip-path: polygon(100% 100%, 100% 100%, 100% 100%);
+  }
+  to {
+    clip-path: polygon(100% 100%, -100% 100%, 100% -100%);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  :root.theme-transition::view-transition-new(root),
+  :root.theme-transition[data-theme='original']::view-transition-new(root) {
+    animation: none;
+  }
   *,
   *::before,
   *::after {

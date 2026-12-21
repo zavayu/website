@@ -130,8 +130,10 @@
 .project-article-page {
   padding-top: 32px;
 }
-.project-article-back svg {
+.project-article-back svg,
+.project-article-back:hover svg {
   transform: rotate(180deg);
+  transition: none;
 }
 .project-article-header {
   max-width: 760px;
@@ -186,6 +188,20 @@
   padding-top: 22px;
   border-top: 1px solid var(--rule);
   font-size: 14px;
+}
+.project-article-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.project-article-top:hover {
+  text-decoration: underline;
 }
 @media (max-width: 900px) {
   .project-row {

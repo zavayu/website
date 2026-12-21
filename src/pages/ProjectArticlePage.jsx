@@ -2,6 +2,12 @@
 import ExternalLink from '../components/ExternalLink.jsx';
 import { MarkdownArticle, projectMarkdownBySlug } from '../components/projects/ProjectMarkdown.jsx';
 
+function scrollToTop(event) {
+  event.currentTarget.closest('main')?.focus({ preventScroll: true });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+}
+
 export default function ProjectArticlePage({ project }) {
   const markdown = projectMarkdownBySlug[project.slug];
 
@@ -32,6 +38,10 @@ export default function ProjectArticlePage({ project }) {
           {!project.github && !project.primaryLink && project.url && (
             <ExternalLink href={project.url}>GitHub</ExternalLink>
           )}
+          <button className="project-article-top" type="button" onClick={scrollToTop}>
+            Back to top
+            <Arrow direction="up" />
+          </button>
         </div>
       </article>
     </main>

@@ -38,6 +38,18 @@ export const projects = [
     imageHeight: 900,
     imageFrame: 'laptop',
   },
+    {
+    slug: 'repomatch',
+    name: 'RepoMatch',
+    description:
+      'A search engine for open-source Github projects that matches your interests and skills, built with keyword and embedding-based search.',
+    stack: 'Python · FastAPI · React + TypeScript · BM25 · FastEmbed',
+    url: 'https://github.com/zavayu/RepoMatch',
+    image: '/images/projects/repomatch.webp',
+    imageAlt: 'RepoMatch landing page illustration with the headline “Find your next contribution” and a search for data visualization',
+    imageWidth: 1200,
+    imageHeight: 775,
+  },
   {
     slug: 'wtop',
     name: 'wtop',
